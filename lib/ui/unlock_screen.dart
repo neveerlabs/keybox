@@ -27,6 +27,11 @@ final class _UnlockScreenState extends State<UnlockScreen> {
   final _confirmation = TextEditingController();
 
   @override
+  void initState() {
+    super.initState();
+  }
+
+  @override
   void dispose() {
     _password.clear();
     _confirmation.clear();
@@ -36,64 +41,63 @@ final class _UnlockScreenState extends State<UnlockScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const Text('Keybox',
-                style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700)),
-            const SizedBox(height: 2),
-            Text(
-              widget.isFirstRun ? 'Set up local vault.' : 'Vault is locked.',
-              style: const TextStyle(color: _muted, fontSize: 11),
-            ),
-            const Divider(height: 14, color: _border),
-            Text(
-              widget.isFirstRun ? 'SETUP VAULT' : 'UNLOCK',
-              style: const TextStyle(
-                  color: _muted,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 1.0),
-            ),
-            const SizedBox(height: 8),
-            _field(_password, 'Vault password',
-                hint: widget.isFirstRun ? 'Min 5 characters' : null),
-            if (widget.isFirstRun) ...[
-              const SizedBox(height: 8),
-              _field(_confirmation, 'Confirm password'),
-            ],
-            if (widget.error != null) ...[
-              const SizedBox(height: 6),
-              Text(widget.error!,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(color: _danger, fontSize: 11)),
-            ],
-            const SizedBox(height: 10),
-            SizedBox(
-              height: 30,
-              child: FilledButton(
-                onPressed: () =>
-                    widget.onSubmit(_password.text, _confirmation.text),
-                style: FilledButton.styleFrom(
-                  backgroundColor: _accent,
-                  foregroundColor: Colors.white,
-                  textStyle: const TextStyle(
-                      fontSize: 12, fontWeight: FontWeight.w600),
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(6)),
-                ),
-                child: Text(widget.isFirstRun ? 'Create Vault' : 'Unlock'),
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(10),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Text('Keybox',
+                  style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700)),
+              Text(
+                widget.isFirstRun ? 'Setup vault' : 'Locked',
+                style: const TextStyle(color: _muted, fontSize: 10.5),
               ),
-            ),
+            ],
+          ),
+          const Divider(height: 12, color: _border),
+          _field(_password, 'Master password',
+              hint: widget.isFirstRun ? 'Min 5 characters' : null),
+          if (widget.isFirstRun) ...[
+            const SizedBox(height: 6),
+            _field(_confirmation, 'Confirm password'),
           ],
-        ),
-      );
+          if (widget.error != null) ...[
+            const SizedBox(height: 5),
+            Text(widget.error!,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(color: _danger, fontSize: 10)),
+          ],
+          const SizedBox(height: 8),
+          SizedBox(
+            height: 28,
+            child: FilledButton(
+              onPressed: () =>
+                  widget.onSubmit(_password.text, _confirmation.text),
+              style: FilledButton.styleFrom(
+                backgroundColor: _accent,
+                foregroundColor: Colors.white,
+                padding: EdgeInsets.zero,
+                textStyle: const TextStyle(
+                    fontSize: 11.5, fontWeight: FontWeight.w600),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(6)),
+              ),
+              child: Text(widget.isFirstRun ? 'Create Vault' : 'Unlock'),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 
   Widget _field(TextEditingController ctrl, String label, {String? hint}) =>
       TextField(
@@ -102,17 +106,17 @@ final class _UnlockScreenState extends State<UnlockScreen> {
         obscureText: true,
         onSubmitted: (_) =>
             widget.onSubmit(_password.text, _confirmation.text),
-        style: const TextStyle(color: Colors.white, fontSize: 12),
+        style: const TextStyle(color: Colors.white, fontSize: 11.5),
         decoration: InputDecoration(
-          labelText: label,
-          labelStyle: const TextStyle(color: _muted, fontSize: 11),
+          hintText: label,
+          hintStyle: const TextStyle(color: _muted, fontSize: 11),
           helperText: hint,
-          helperStyle: const TextStyle(color: _muted, fontSize: 11),
+          helperStyle: const TextStyle(color: _muted, fontSize: 9.5),
           filled: true,
           fillColor: _surface,
           isDense: true,
           contentPadding:
-              const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
+              const EdgeInsets.symmetric(horizontal: 9, vertical: 8),
           enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(6),
               borderSide: const BorderSide(color: _border)),

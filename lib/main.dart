@@ -25,7 +25,7 @@ Future<void> main(List<String> arguments) async {
   WidgetsFlutterBinding.ensureInitialized();
   await windowManager.ensureInitialized();
   const windowOptions = WindowOptions(
-    size: Size(280, 300),
+    size: Size(260, 135),
     center: false,
     backgroundColor: _windowBackground,
     skipTaskbar: true,
@@ -33,9 +33,9 @@ Future<void> main(List<String> arguments) async {
   );
   unawaited(windowManager.waitUntilReadyToShow(windowOptions, () async {
     await windowManager.setAsFrameless();
-    await windowManager.setSize(const Size(280, 300));
-    await windowManager.setMinimumSize(const Size(280, 300));
-    await windowManager.setMaximumSize(const Size(280, 300));
+    await windowManager.setSize(const Size(260, 135));
+    await windowManager.setMinimumSize(const Size(260, 135));
+    await windowManager.setMaximumSize(const Size(260, 135));
     await windowManager.setAlwaysOnTop(true);
     await windowManager.setHasShadow(false);
     await windowManager.setPreventClose(true);

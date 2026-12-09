@@ -41,7 +41,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
         static_cast<unsigned int>(x / scale_factor),
         static_cast<unsigned int>(y / scale_factor));
   }
-  Win32Window::Size size(280, 300);
+  Win32Window::Size size(260, 215);
   if (!window.Create(L"keybox", origin, size)) {
     return EXIT_FAILURE;
   }
