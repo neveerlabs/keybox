@@ -21,20 +21,19 @@ static void my_application_activate(GApplication* application) {
       GTK_WINDOW(gtk_application_window_new(GTK_APPLICATION(application)));
 
   gtk_window_set_title(window, "keybox");
-  gtk_window_set_default_size(window, 260, 135);
+  gtk_window_set_default_size(window, 260, 215);
   gtk_window_set_resizable(window, FALSE);
   gtk_window_set_decorated(window, FALSE);
   gtk_window_set_skip_taskbar_hint(window, TRUE);
   gtk_window_set_skip_pager_hint(window, TRUE);
-  gtk_window_set_type_hint(window, GDK_WINDOW_TYPE_HINT_UTILITY);
+  gtk_window_set_type_hint(window, GDK_WINDOW_TYPE_HINT_DIALOG);
   gtk_window_set_accept_focus(window, TRUE);
   gtk_window_set_focus_on_map(window, TRUE);
 
   GtkCssProvider* window_style = gtk_css_provider_new();
   gtk_css_provider_load_from_data(
       window_style,
-      "window { background-color: #181A1F; border: none; box-shadow: none; }",
-      -1, nullptr);
+      "window { background-color: #181A1F; border: none; }", -1, nullptr);
   gtk_style_context_add_provider(
       gtk_widget_get_style_context(GTK_WIDGET(window)),
       GTK_STYLE_PROVIDER(window_style), GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
