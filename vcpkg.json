@@ -1,0 +1,10 @@
+{
+  "name": "keybox",
+  "version-string": "0.1.0",
+  "dependencies": [
+    {
+      "name": "libsodium",
+      "version>=": "1.0.22"
+    }
+  ]
+}

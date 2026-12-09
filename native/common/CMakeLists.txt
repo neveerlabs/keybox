@@ -1,0 +1,48 @@
+cmake_minimum_required(VERSION 3.18)
+
+if(WIN32)
+  find_package(unofficial-sodium 1.0.18 CONFIG REQUIRED)
+  set(KEYBOX_SODIUM_TARGET unofficial-sodium::sodium)
+else()
+  find_package(PkgConfig REQUIRED)
+  pkg_check_modules(SODIUM REQUIRED IMPORTED_TARGET libsodium>=1.0.18)
+  set(KEYBOX_SODIUM_TARGET PkgConfig::SODIUM)
+  find_package(OpenSSL REQUIRED COMPONENTS Crypto)
+  find_package(Threads REQUIRED)
+  set(KEYBOX_FIDO2_SOURCES fido2_uhid.c)
+endif()
+
+add_library(keybox_vault_crypto SHARED vault_crypto.c ${KEYBOX_FIDO2_SOURCES})
+target_compile_features(keybox_vault_crypto PRIVATE c_std_11)
+target_compile_definitions(keybox_vault_crypto PRIVATE KB_BUILD)
+target_include_directories(keybox_vault_crypto PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
+target_link_libraries(keybox_vault_crypto PRIVATE "${KEYBOX_SODIUM_TARGET}")
+if(UNIX AND NOT APPLE)
+  target_link_libraries(keybox_vault_crypto PRIVATE OpenSSL::Crypto Threads::Threads)
+endif()
+if(WIN32)
+  target_link_libraries(keybox_vault_crypto PRIVATE Wtsapi32)
+endif()
+set_target_properties(keybox_vault_crypto PROPERTIES
+  C_VISIBILITY_PRESET hidden
+  VISIBILITY_INLINES_HIDDEN YES
+  OUTPUT_NAME keybox_vault_crypto
+)
+
+if(MSVC)
+  target_compile_options(keybox_vault_crypto PRIVATE /W4 /WX)
+else()
+  target_compile_options(keybox_vault_crypto PRIVATE -Wall -Wextra -Wpedantic -Werror)
+endif()
+
+if(KEYBOX_BUILD_TESTS)
+  add_executable(keybox_vault_crypto_test vault_crypto_test.c)
+  target_link_libraries(keybox_vault_crypto_test PRIVATE keybox_vault_crypto)
+  add_test(NAME keybox_vault_crypto_test COMMAND keybox_vault_crypto_test)
+  set_tests_properties(keybox_vault_crypto_test PROPERTIES SKIP_RETURN_CODE 77)
+  if(UNIX AND NOT APPLE)
+    add_executable(keybox_fido2_test fido2_uhid_test.c)
+    target_link_libraries(keybox_fido2_test PRIVATE keybox_vault_crypto)
+    add_test(NAME keybox_fido2_test COMMAND keybox_fido2_test)
+  endif()
+endif()
